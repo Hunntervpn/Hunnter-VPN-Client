@@ -1,0 +1,74 @@
+name: Build & Release Hunnter VPN (Windows x64)
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (e.g. v2.2.0)'
+        required: false
+        default: 'v2.2.0'
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    name: Build Windows x64 (NSIS + Portable)
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Setup Rust stable
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Rust build cache
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Download official sing-box, Xray-core & Wintun binaries
+        shell: pwsh
+        run: ./scripts/download-cores.ps1
+
+      - name: Build Hunnter VPN Windows x64 (NSIS Installer + Portable ZIP)
+        shell: pwsh
+        run: ./scripts/build-release.ps1
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: hunnter-vpn-windows-x64
+          path: |
+            release/Hunnter_VPN_*_x64-setup.exe
+            release/Hunnter_VPN_*_x64-portable.zip
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || inputs.tag }}
+          name: Hunnter VPN ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || inputs.tag }}
+          body: |
+            ## Hunnter VPN — Windows x64 Release
+            - **Anti-Disruption Engine (Hamrah Aval / DPI Bypass):** TLS ClientHello Fragmentation, TLS Record Splitting (`rec_split`), and automatic QUIC (UDP/443) blocking on both `sing-box 1.14.6` and `Xray-core 26.11.9`.
+            - **Optimal Iran DNS Defaults:** AdGuard DoH (`94.140.14.14`), Google DoH (`8.8.8.8`), and Quad9 DoT (`9.9.9.9`).
+            - **Cosmic Liquid Glass UI:** Synchronized with the Hunnter UI neon-turquoise glass theme, photorealistic 3D Earth, and instant startup (zero loading screen).
+          files: |
+            release/Hunnter_VPN_*_x64-setup.exe
+            release/Hunnter_VPN_*_x64-portable.zip
+          draft: false
+          prerelease: false

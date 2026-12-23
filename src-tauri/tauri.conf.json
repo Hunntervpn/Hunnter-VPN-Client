@@ -1,0 +1,65 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Hunnter_VPN",
+  "version": "2.2.0",
+  "identifier": "com.hunnter.vpn",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "withGlobalTauri": false,
+    "windows": [
+      {
+        "label": "main",
+        "title": "Hunnter_VPN — Beyond Limits. Stay Connected.",
+        "width": 1240,
+        "height": 760,
+        "minWidth": 1020,
+        "minHeight": 640,
+        "resizable": true,
+        "decorations": false,
+        "transparent": false,
+        "center": true,
+        "visible": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; script-src 'self'; media-src 'self' blob:; connect-src 'self' ipc: http://ipc.localhost"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico",
+      "icons/icon.png"
+    ],
+    "resources": {
+      "resources/bin/*": "bin/",
+      "icons/tray-*.png": "icons/"
+    },
+    "publisher": "Hunnter_VPN",
+    "shortDescription": "Premium, Lightweight Native Windows VPN Client",
+    "longDescription": "Hunnter_VPN — Beyond Limits. Stay Connected. Lightweight native Windows VPN client powered by sing-box, Xray-core, and Wintun.",
+    "windows": {
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper",
+        "silent": true
+      },
+      "nsis": {
+        "installMode": "perMachine",
+        "compression": "lzma",
+        "installerIcon": "icons/icon.ico",
+        "headerImage": null,
+        "installerHooks": "installer/hooks.nsh",
+        "displayLanguageSelector": false
+      }
+    }
+  }
+}
