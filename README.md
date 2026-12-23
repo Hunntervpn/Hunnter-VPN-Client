@@ -1,53 +1,85 @@
-# Hunnter_VPN — Beyond Limits. Stay Connected.
+<div align="center">
 
-A native, lightweight, full-featured Windows 10 & Windows 11 (64-bit) desktop VPN client built with **Tauri 2**, **Rust**, **Preact + TypeScript**, **sing-box (v1.14.6)**, **Xray-core (v26.11.9)**, and signed **Wintun (0.14.1)**.
+<img src="src/assets/hunnter-logo.png" alt="Hunnter VPN Logo" width="110" />
 
----
+# Hunnter VPN — Beyond Limits. Stay Connected.
 
-## Highlights
+**کلاینت دسکتاپ بومی، فوق‌سبک و ضدِاختلال برای ویندوز ۱۰ و ۱۱ (۶۴ بیتی)**
+*Native, Ultra-Lightweight, Anti-Disruption VPN Client powered by Tauri 2, Rust, sing-box & Xray-core*
 
-- **Genuine Dual-Core VPN Engine:** Powered by official `sing-box` v1.14.6 and `Xray-core` v26.11.9 with signed `wintun.dll` for real Windows TUN networking — zero simulated connections, zero fabricated statistics.
-- **All 11 VPN Protocols & 10 Transports/Security Options:**
-  - **VLESS**, **VMess**, **Trojan**, **Shadowsocks**, **Hysteria2**, **TUIC v5**, **WireGuard** (sing-box 1.14 `endpoints` + `.conf` import), **SOCKS5**, **HTTP Proxy**, **HTTPS Proxy**, and **SSH**.
-  - **TCP, TLS, REALITY, WebSocket, gRPC, HTTP/2, QUIC, HTTPUpgrade, XHTTP** *(Xray-core)*, and **mKCP** *(Xray-core)* — including TUN chaining for Xray-exclusive transports.
-- **Authentic Source → VPN Exit World Map:**
-  - Automatically detects your real pre-connect public IPv4 & IPv6, Country, Flag, Province/Region, City, ISP, and ASN globally (dynamically identifying Iranian cities/provinces and all global regions without hardcoded lists).
-  - Verifies the actual external VPN Exit IPv4/IPv6 & geolocation **through the active tunnel** upon connect, server switch, disconnect, or manual refresh.
-- **Cosmic Liquid Glass UI (Dark & Arctic Crystal Light) + Official Turquoise `H` Brand Identity:**
-  - **Cosmic Liquid Glass (Dark)** & **Arctic Crystal Glass (Light)** themes with a floating narrow crystal-glass icon-rail sidebar, smooth GPU-light starfield & nebula animations, and instant zero-splash startup (no loading screen).
-  - **English** and **Persian (فارسی RTL)** localization.
-  - Interactive **WebGL Photorealistic 3D Earth** centerpiece textured with NASA Blue Marble & golden metropolitan city lights, drifting orbital clouds, cyan Fresnel atmosphere, animated 3D tunnel routes with streaming energy packets, floating glass flag pins, live & historical dual-wave traffic graphs (`Live`, `1h`, `6h`, `24h`, `7d`), one-click Quick Actions switches (`TUN Mode`, `Kill Switch`, `Auto Connect`), official Telegram link (`https://t.me/hunnter_vpn`), System Tray integration, and notifications.
-- **Complete Windows Networking & Security:**
-  - **System Proxy** (WinINet registry + immediate refresh) & genuine **Wintun TUN Mode** (with one-click UAC Administrator elevation).
-  - **Split Tunneling & Routing Profiles:** Domain, IP/CIDR, Country `.srs` GeoIP/GeoSite rule-sets, and Windows Application/Process rules (with live running-process picker).
-  - **DNS Management:** UDP, TCP, DoH, DoT, leak protection, IPv4/IPv6 strategy, cache flush, and live DNS resolution & latency tester.
-  - **Kill Switch & Crash Recovery:** Windows Firewall Kill Switch with automatic cleanup on disconnect, clean exit, startup recovery, `--restore-network` CLI mode, and NSIS uninstaller hooks.
-  - **Encrypted Storage & Complete Backup/Restore:** Windows DPAPI encryption by default, optional AES-256-GCM + Argon2id Application Lock Password, and manual/automatic `.hvpn` backups.
+[![Latest Release](https://img.shields.io/github/v/release/Hunntervpn/Hunnter-VPN-Client?style=for-the-badge&color=0affef&label=Release)](https://github.com/Hunntervpn/Hunnter-VPN-Client/releases/latest)
+[![Platform](https://img.shields.io/badge/Platform-Windows%20x64-00d0ff?style=for-the-badge&logo=windows)](https://github.com/Hunntervpn/Hunnter-VPN-Client/releases)
+[![Cores](https://img.shields.io/badge/Cores-sing--box%201.14%20%7C%20Xray%2026-24f596?style=for-the-badge)](https://github.com/Hunntervpn/Hunnter-VPN-Client/releases)
+[![Telegram](https://img.shields.io/badge/Telegram-@hunnter__vpn-26A5E4?style=for-the-badge&logo=telegram)](https://t.me/hunnter_vpn)
+
+</div>
 
 ---
 
-## Measured Footprint & Performance (Windows 11 x64 Release)
+## ✨ What's New in `v2.2.0` (Anti-Disruption Edition)
+
+- **🛡️ Built-in Anti-Disruption Engine (Hamrah Aval / DPI Bypass):**
+  - **TLS ClientHello Fragmentation** on both `sing-box 1.14.6` (`tls.fragment`) and `Xray-core 26.11.9` (`fragment` outbound).
+  - **TLS Record Splitting (`rec_split`)** to defeat fake-RST DPI injection and mid-stream throttling.
+  - **Automatic QUIC / HTTP3 (UDP 443) Blocking** to eliminate browser stalls on networks where UDP/QUIC is dropped.
+  - One-click **Anti-Disruption (DPI)** switch on the Dashboard + **Apply Hamrah Aval Optimal Preset** in Network Settings.
+- **🌐 Optimal Iran DNS Defaults:**
+  - Preconfigured with verified fast DoH/DoT resolvers: **AdGuard DoH (`94.140.14.14`)**, **Google DoH (`8.8.8.8`)**, and **Quad9 DoT (`9.9.9.9`)** with full DNS Leak Protection.
+- **☁️ Automated GitHub Actions Cloud Builds:**
+  - Reproducible Windows x64 NSIS Installer (`.exe`) and Portable (`.zip`) builds compiled directly on GitHub runners.
+
+---
+
+## 💎 Core Features | ویژگی‌های کلیدی
+
+| Feature | Details |
+|---|---|
+| **🌌 Cosmic Liquid Glass UI** | Synchronized with **Hunnter UI** neon-turquoise glassmorphism (`Dark` & `Arctic Crystal Light`), floating icon-rail sidebar, zero-splash instant startup, and full **English + فارسی (RTL)** support. |
+| **🌍 Interactive 3D Earth Map** | WebGL photorealistic 3D Earth with NASA Blue Marble & city lights, real-time Source → VPN Exit route arcs, live geolocation verification through the active tunnel. |
+| **⚡ Dual-Core Native Engine** | Official `sing-box v1.14.6` + `Xray-core v26.11.9` + signed `Wintun 0.14.1` — zero simulated connections, zero fabricated metrics. |
+| **🔌 11 Protocols & 10 Transports** | `VLESS`, `VMess`, `Trojan`, `Shadowsocks`, `Hysteria2`, `TUIC v5`, `WireGuard`, `SOCKS5`, `HTTP/HTTPS`, `SSH` over `TCP`, `TLS`, `REALITY`, `WebSocket`, `gRPC`, `H2`, `QUIC`, `HTTPUpgrade`, `XHTTP`, and `mKCP`. |
+| **🧭 Smart Split Tunneling** | Domain, IP/CIDR, Country `.srs` GeoIP/GeoSite (Bypass Iran preset included), and Windows Process/App rules. |
+| **🔒 Security & Recovery** | Windows Firewall **Kill Switch**, Windows DPAPI + optional AES-256-GCM / Argon2id Vault Lock, `.hvpn` encrypted backup/restore, and automatic crash/network recovery. |
+
+---
+
+## 📦 Download & Release History | دانلود و تاریخچه نسخه‌ها
+
+All previous releases remain available in [**GitHub Releases**](https://github.com/Hunntervpn/Hunnter-VPN-Client/releases):
+
+| Version | Highlights | Download |
+|---|---|---|
+| **`v2.2.0`** *(Latest)* | Anti-Disruption DPI Engine (TLS Fragment + Record Split + Block QUIC), AdGuard/Google/Quad9 DoH defaults, GitHub Actions Cloud Build | [Download v2.2.0](https://github.com/Hunntervpn/Hunnter-VPN-Client/releases/tag/v2.2.0) |
+| **`v2.1.0`** | Plan 20 Cosmic Liquid Glass UI, WebGL Photorealistic 3D Earth, Floating Icon-Rail, Zero Loading Screen | [Download v2.1.0](https://github.com/Hunntervpn/Hunnter-VPN-Client/releases/tag/v2.1.0) |
+| **`v2.0.0`** | Initial native Tauri 2 + Rust dual-core (`sing-box` + `Xray`) Windows x64 client | [All Releases](https://github.com/Hunntervpn/Hunnter-VPN-Client/releases) |
+
+---
+
+## 📊 Measured Footprint (Windows 11 x64)
 
 | Metric | Measured Value |
 |---|---|
-| **Final Windows Installer (`.exe`, LZMA)** | **30.37 MB** |
-| **Portable Package (`.zip`)** | **42.17 MB** |
-| **Total Installed Size** | **118.02 MB** *(sing-box 78.59 MB + Xray-core 33.25 MB + Hunnter_VPN.exe 5.77 MB + wintun.dll 0.41 MB)* |
-| **Idle RAM (Native `Hunnter_VPN.exe` Private RAM)** | **7.09 MB** *(measured on clean single-instance run)* |
-| **Idle RAM (Full App + WebView2 Private RAM)** | **105.34 MB** |
-| **Active VPN RAM (App + WebView2 + `sing-box.exe` Private RAM)** | **116.21 MB** *(active `sing-box.exe` core: 9.43 MB)* |
-| **Idle CPU (6s settled average)** | **0.00 %** *(3D Earth globe rendered once on mount; 0 continuous JS loop)* |
-| **External Runtime Dependencies** | Standard built-in Windows 10/11 OS DLLs + Edge WebView2 only (zero MSVC Redistributable or dev tools required) |
-| **Official Telegram Channel** | `https://t.me/hunnter_vpn` (`@hunnter_vpn`) |
+| **Windows Installer (`.exe`, LZMA)** | ~30.8 MB |
+| **Portable Package (`.zip`)** | ~42.6 MB |
+| **Native `Hunnter_VPN.exe` Idle RAM** | ~7.1 MB |
+| **Active `sing-box.exe` Core RAM** | ~9.4 MB |
+| **Idle CPU Usage** | ~0.0% |
+| **External Dependencies** | Built-in Windows 10/11 + Edge WebView2 only |
 
 ---
 
-## Release Artifacts & Documentation
+## 📚 Documentation
 
-- **Windows x64 Installer:** `release\Hunnter_VPN_2.1.0_x64-setup.exe`
-- **Windows x64 Portable:** `release\Hunnter_VPN_2.1.0_x64-portable.zip`
-- [BUILD.md](BUILD.md) — Complete reproducible build instructions
-- [INSTALL.md](INSTALL.md) — Installation, portable mode, UAC elevation, uninstall & recovery
-- [USER_GUIDE.md](USER_GUIDE.md) — Full feature guide
-- [BACKUP_RESTORE.md](BACKUP_RESTORE.md) — Backup, encryption & reinstall restore guide
-- [TESTING_REPORT.md](TESTING_REPORT.md) — Automated & live QA verification report with exact measurements
+- [INSTALL.md](INSTALL.md) — Installation, Portable Mode, UAC Elevation & Network Recovery
+- [USER_GUIDE.md](USER_GUIDE.md) — Complete User Guide
+- [BACKUP_RESTORE.md](BACKUP_RESTORE.md) — Encrypted `.hvpn` Backup & Restore Guide
+- [BUILD.md](BUILD.md) — Reproducible Build Instructions
+- [TESTING_REPORT.md](TESTING_REPORT.md) — QA & Footprint Verification Report
+
+---
+
+<div align="center">
+
+**Official Channel:** [t.me/hunnter_vpn](https://t.me/hunnter_vpn) • **Panel Project:** [Hunntervpn/hunnter-ui](https://github.com/Hunntervpn/hunnter-ui)
+
+</div>
